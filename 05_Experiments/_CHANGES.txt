@@ -1,0 +1,206 @@
+RUDRA - TEAM HAVOC
+05_Experiments  -  the fixed build (11 Oct 2026, evening)
+===========================================================
+01_MAIN_Submission was NOT touched. Everything here is new.
+
+WHAT IS IN THIS FOLDER (cleaned up 11 Oct, ~21:45)
+  Rudra_Round1_Submission_DRAFT.pdf     THE SUBMISSION - cream, 14 pages:
+                                         10 pitch + 3 architecture + 1 appendix
+  Rudra_Round1_Submission_DRAFT.pptx    the same 14 pages as PowerPoint (each
+                                         slide is a picture; its text is in the
+                                         speaker notes)
+  Rudra_Complete_14Slides_Editable.pptx the black-and-blue deck, every fix
+                                         applied, editable cover, all shapes
+                                         still editable
+  score-engine/                         engine v0.4 (39 tests pass)
+  source/                               rebuilds the cream deck (PDF, the
+                                         image .pptx files, contact sheet):
+                                         python build_all.py
+  Old drafts, 02-04_Experiments, _archive, old top-level deck versions,
+  one-off scripts and engine v0.3 were deleted on request.
+  01_MAIN_Submission was not touched (still holds the 09:41 versions).
+
+THE BIG ONE: ENGINE RE-WEIGHTED (score-engine v0.4)
+  v0.3 scored things a bank app cannot read (call audio, call log,
+  contacts, PIN-pad timing, message content, P2P collect). With those
+  removed the electricity demo fell from 84 to 59 and lost its hold.
+  v0.4 only scores signals with a real source (config.SOURCES), and
+  adds ones that exist in India today: DoT FRI flag, I4C Suspect
+  Registry, verified bank name, QR-from-saved-picture, paid-from-a-link,
+  opened-mid-call, screen-shared-during-a-call.
+
+  New numbers (all on the slides):
+    Rent to landlord ................  0   silent
+    Fake refund QR (was "fake KYC") .. 48   one question
+    Electricity cutoff ............... 81   15-min hold   (was 84)
+      + optional phone-maker voice ... 89   same tier - voice is optional
+      with the call switched off ..... 60   only asks     (slide said 80)
+    No-call Lock Two check ........... 78   only asks     (slide said 80)
+
+FIXES APPLIED TO THE SLIDES
+  Tech limits
+    - Voice check: now an optional partner input; no tier depends on it
+    - PIN typing speed -> typing rhythm on the app's own amount screen
+    - "Unknown caller" -> "call active" (yes/no only)
+    - "Watches the 119 seconds" -> looks the moment Pay is tapped
+    - Points math: no more 12+16+26 caps; real per-clue points, and
+      "one clue alone: 20 at most, we ask at 40, hold needs 75 + Lock Two"
+  Rules
+    - P2P collect (banned 1 Oct 2025) -> fake refund QR
+    - Log retention 90 days -> 180 days in India (CERT-In)
+    - Trusted relative -> "a contact she chose in advance" (consent)
+    - "Cancel & report" -> Cancel first, report is a separate step
+    - "Aligned with DPDP" -> "Built for the DPDP Act 2023 and Rules 2025"
+    - Under-18 accounts: behaviour clues off (DPDP s.9) - arch page 2
+    - Android's own call warning acknowledged on slide 9
+  Numbers
+    - Rs 11,000 Cr -> Rs 22,495 Cr (2025, MHA)
+    - 94% / 72% / <0.1% / 150 ms / 98% now labelled TARGETS
+    - Unsourced 50% / 3x / 60% / 90 sec / two weeks / 85% / 12% removed
+    - "Real example: Rajesh" -> "Illustrative case"
+    - Real malware APKs + mule IDs removed from the data plan
+  Times, one set everywhere
+    - One question: 10-second card, then one tap
+    - Hold: 15 minutes, cleared early (under 30 s) by her chosen
+      contact + the bank
+  Design
+    - The darker-contrast cream tuning pass is now on all 14 pages
+
+FOLLOW-UP (20:05) - gaps closed in the editable deck
+    - Slide 9: "Android's own call warning knows the call, not the
+      payment - Rudra knows both"
+    - Slide 6: under-18 accounts, behaviour clues off (DPDP s.9)
+    - Slide 9: payee account age comes via NPCI / DPIP
+    - Slide 2: personas marked illustrative
+    - All .pptx metadata now says Team Havoc (was python-pptx defaults)
+  Where AI is mentioned: only the appendix page, as the rules require
+  ("All AI-generated content ... must be disclosed in an appendix").
+
+CHECKED AGAINST THE OFFICIAL BRIEF (round-1-participant-brief.pdf, 21:10)
+  Added what the brief asks for and the deck was missing:
+    - Slide 1: Track 02, Team Havoc, and a one-sentence solution
+    - Slide 10: "Assumptions we name - and test" (data feeds, base
+      rate, declared weights); team roles moved to the closing line
+    - Slide 9: operating owner - run by the bank's fraud team
+    - Arch 1: performance assumption - under 150 ms target, steps
+      aside past 250 ms
+    - Arch 2: consent - phone checks are opt-in inside the bank app
+    - Arch 3: bias row - each person compared only with their own habits
+  Brief allows disclosure "in an appendix or slide note" - appendix kept.
+
+FULL AUDIT (11 Oct, 21:30) - brief, Indian rules, platform limits, stats, logic
+  Both decks updated (cream submission + black-and-blue editable).
+  Team: Anshul (lead), Saksham Mittal, Mayank Panchal, Dhruv Chauhan - slide 1.
+  Brief gaps closed
+    - Architecture page 1 is now a real end-to-end system diagram: phone,
+      bank, shared feeds, fraud officer, arrows and data boundaries
+    - Every phone input now says why it is needed, and that it is opt-in
+    - False negatives: "We miss a scam" -> 1930 report becomes a new shape
+  Logic holes closed
+    - Slide 7 card now actually asks one question (the one our engine asks
+      for that case, score 44), in English and Hindi, plus a voice-clone tip
+    - Server down / jammed: bank half steps aside, phone half still asks
+    - Scammer hangs up before she pays: it still asks (tested: 81 -> 60)
+    - No trusted contact set: a bank call-back clears a hold
+    - Targets: 4-hour sharing marked as a pilot target, not a finale result
+  Rules
+    - Logs kept ONE YEAR in India (meets CERT-In 180 days and DPDP Rules
+      one-year retention) - was 180 days
+    - Appendix adds RBI payment-data-in-India (2018) and IT outsourcing (2023)
+    - "Google Play allows these checks only in banking apps" was too broad;
+      now: bank and UPI apps already have her trust and device checks
+  Stats
+    - "Fraud complaints" -> "Cybercrime reports" (28.15 lakh are all
+      cybercrime complaints, not only fraud)
+  Extras
+    - Track 01 extension: a phone-maker voice-clone score plugs in as an
+      optional call clue (slide 5); Android-first, iOS limits named (slide 10)
+  Engine: every question now also in Hindi (slide 10 promised it);
+    39 tests pass.
+
+COVER PAGE (11 Oct, ~21:40)
+  Cream deck (the submission): slide 1 is now a proper front page, still
+  inside the 10-slide limit (no extra slide added).
+    - Big "Rudra" name, Track 02, Raksham Round 1, Team Havoc + all 4 names
+    - One-line promise: "Spots a scam in progress the moment Pay is
+      tapped - before the PIN." + the three outcomes (silent / ask / hold)
+    - A phone on the right showing the real engine output for demo C
+      (score 81, 15-minute hold, its top two reasons, Hindi line)
+    - Hook stat kept in the footer: Rs 22,495 crore, "the victim typed
+      the PIN in themselves"
+    - The old 5-stage chain was dropped from slide 1: slide 3's timeline
+      already tells the same story
+  PDF text fix: headings and punctuation were copying out as broken
+    characters (e.g. "Three ?ges", "(MHA)" -> boxes). Now every page's text
+    copies and searches cleanly (0 broken characters across 14 pages).
+    Looks identical.
+  Black-and-blue deck: new file Rudra_Complete_14Slides_Editable.pptx =
+    the 13-slide deck plus an editable cover in the same style. The
+    track/team strip moved from the old slide 1 to the cover.
+    Rudra_Complete_13Slides_Editable.pptx is now the older version.
+
+DESIGN TWEAKS, CREAM DECK (11 Oct, ~22:05)
+  All pages
+    - Top dotted line and its dots: same colour, a bit darker
+    - Bottom line and the "RUDRA - TEAM HAVOC" tag now sit on one line;
+      the tag is darker and larger
+    - Slide 5 bottom line shortened to fit on one line
+  Slide 1
+    - "Raksham AI Cybersecurity Hackathon - Round 1" removed
+    - "Track 02 - AI-driven scam pattern recognition" larger and darker
+    - "(lead)" removed from the names
+    - More breathing room; "What she sees in demo C" caption removed
+    - Fact line darker; the tag on this page says only "TEAM HAVOC"
+  Appendix (page 14)
+    - Dotted progress line replaced by a leaf vine with a centre bead
+    - Every section in its own box with cut corners
+    - Boxes moved down, away from the heading
+
+DESIGN TWEAKS ROUND 2, CREAM DECK (11 Oct, ~22:35)
+  All pages: bottom line moved lower; "RUDRA - TEAM HAVOC" darker and larger
+  Slide 1: Rudra / promise / SDK line pulled together; the three outcomes
+    moved down; Team Havoc sits just above the bottom line; phone screen
+    and the "Paused for 15 minutes" box slightly darker
+  Slide 3: timeline bigger and darker (times now clearly readable, steps
+    20px); "A normal bank" (red) and "Rudra" (brown) rows moved further
+    from the timeline and darkened
+  New: Rudra_Round1_Submission_DRAFT.pptx - the whole cream deck as one
+    PowerPoint
+
+DESIGN TWEAKS ROUND 3, CREAM DECK (11 Oct, ~22:45)
+  All pages: the bottom rule sits closer to the bottom wording
+  Slide 1: phone moved right; Team Havoc row just above the bottom rule;
+    fact line lower and closer to the rule
+  Slide 4: "On the phone / The payment / The payee" darker and larger;
+    points and text larger; "So is real tech support" etc. darker and on
+    their own line; score bar darker; 0 / 20 / 40 / 75 / 100 labels larger
+
+DESIGN TWEAKS ROUND 4, CREAM DECK (11 Oct, ~23:10)
+  All pages: bottom wording the same distance from its line and from the
+    border on every page
+  Slide 1: 01/02/03 and the three outcomes darker and larger; Team Havoc
+    row closer to the bottom line
+  Slide 3: "A normal bank" / "Rudra" rows larger; illustrative note darker
+  Slide 5: Track 01 extension line darker and larger
+  Slide 6: Targets label, target boxes and the engine note darker and larger
+  Slide 7: no gap inside the card; "Name at the bank" darker; "Report this
+    payee?" line darker and larger
+  Slide 8: "Never collected" redone as crossed-out chips
+  Slide 9: "Where it sits" block moved up and right, darker and larger;
+    "Why not an app" larger; phase boxes moved down
+  Slide 10: hours darker; step names alternate dark / brown; steps and
+    arrows larger (arrows now sit on the hours row); boxes moved down
+
+STILL FOR YOU TO DO
+  1. DEADLINE (confirmed on the live Unstop page, 11 Oct 20:40):
+     Idea Submission Round closes 12 Oct 2026, 11:59 PM IST.
+     Submit through Unstop as one PDF. Aim for the afternoon.
+     Unstop rules: "Disclose all AI-generated content, datasets, models,
+     and third-party assets in an appendix." Keep the appendix page.
+  2. AI tools: confirmed - Claude and Google Antigravity only. The
+     appendix "AI use" line already says exactly that.
+  3. Pick the theme. Only cream was rebuilt; dark and white can be
+     regenerated from source/ by switching the palette.
+  4. Isolation Forest (new-scam grouping) is on the slides as a
+     finale build item - it is not in the code yet.
+  5. Rename the PDF before uploading (e.g. Rudra_TeamHavoc_Round1.pdf).
